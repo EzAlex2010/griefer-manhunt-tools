@@ -115,14 +115,13 @@ public class GrieferManhuntTools implements ModInitializer {
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
 			if (entity instanceof ServerPlayer player) {
+				GrieferManhuntTools.LOGGER.info("Player died: {} isRunner={} challengeRunning={}", player.getScoreboardName(), TeamManager.isRunner(player), Manager.challengeRunning);
 				if (TeamManager.isRunner(player)) {
 					MinecraftServer server = player.level().getServer();
 					if (Manager.challengeRunning) {
-						Manager.runnerDeath(server);
+						Manager.runnerDeath(server, damageSource);
 					}
 				}
-
-
 			}
 		});
 		ServerLifecycleEvents.SERVER_STARTED.register(Manager::setServer);

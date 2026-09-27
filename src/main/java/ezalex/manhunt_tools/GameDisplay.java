@@ -47,4 +47,22 @@ public class GameDisplay {
             );
         }
     }
+
+    public static void playerWin(MinecraftServer server) {
+        GrieferManhuntTools.LOGGER.info("Player Win");
+        Manager.challengeRunning = false;
+
+        ServerPlayer runner = TeamManager.getRunner(server);
+        String runnerName = runner != null ? runner.getName().getString() : "Unknown";
+
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            ServerPlayNetworking.send(
+                    player,
+                    new EndScreenPayload(
+                            Component.literal("Winner is:").withStyle(style -> style.withColor(ChatFormatting.GREEN).withBold(true)),
+                            Component.literal(runnerName).withStyle(style -> style.withColor(ChatFormatting.DARK_GREEN).withBold(true))
+                    )
+            );
+        }
+    }
 }

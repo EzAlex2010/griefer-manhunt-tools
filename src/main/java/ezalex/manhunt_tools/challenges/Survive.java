@@ -4,6 +4,7 @@ import ezalex.manhunt_tools.ConfigManager;
 import ezalex.manhunt_tools.GameDisplay;
 import ezalex.manhunt_tools.Manager;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.damagesource.DamageSource;
 
 public class Survive implements Challenge {
     @Override
@@ -21,7 +22,7 @@ public class Survive implements Challenge {
     }
 
     @Override
-    public void onRunnerDeath(MinecraftServer server) {
+    public void onRunnerDeath(MinecraftServer server, DamageSource damageSource) {
         GameDisplay.hunterWin(server);
     }
 }

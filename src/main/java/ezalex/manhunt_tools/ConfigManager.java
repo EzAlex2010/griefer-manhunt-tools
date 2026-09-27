@@ -11,6 +11,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.UUID;
 
 import static ezalex.manhunt_tools.Manager.server;
 
@@ -90,5 +91,27 @@ public class ConfigManager {
                 }
             }
         }
+    }
+
+    public static boolean getKeepInventoryOverride(UUID uuid) {
+        return config.keepInventoryOverrides.getOrDefault(uuid.toString(), false);
+    }
+
+    public static void setKeepInventoryOverride(UUID uuid, boolean value) {
+        config.keepInventoryOverrides.put(uuid.toString(), value);
+        save();
+    }
+
+    public static boolean toggleKeepInventoryOverride(UUID uuid) {
+        boolean newValue = !getKeepInventoryOverride(uuid);
+        setKeepInventoryOverride(uuid, newValue);
+        return newValue;
+    }
+
+    public static boolean resolveKeepInventory(UUID uuid, boolean globalValue) {
+        if (globalValue) {
+            return true;
+        }
+        return getKeepInventoryOverride(uuid);
     }
 }

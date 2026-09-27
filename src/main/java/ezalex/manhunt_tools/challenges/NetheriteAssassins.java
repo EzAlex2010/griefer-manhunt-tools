@@ -8,6 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +39,7 @@ public class NetheriteAssassins implements Challenge {
     }
 
     @Override
-    public void onRunnerDeath(MinecraftServer server) {
+    public void onRunnerDeath(MinecraftServer server, DamageSource damageSource) {
 
     }
 

@@ -7,6 +7,7 @@ import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.end.EnderDragonFight;
 
@@ -27,7 +28,8 @@ public class Manager {
             "netherite_assassins", new NetheriteAssassins(),
             "tva", new TankVsAssassins(),
             "survive", new Survive(),
-            "timed", new Timed()
+            "timed", new Timed(),
+            "tag", new Tag()
     );
 
     public static Challenge getCurrent() {
@@ -143,9 +145,9 @@ public class Manager {
         getCurrent().timerDone(server);
     }
 
-    public static void runnerDeath(MinecraftServer server) {
+    public static void runnerDeath(MinecraftServer server, DamageSource damageSource) {
         GrieferManhuntTools.LOGGER.info("Runner Died");
-        getCurrent().onRunnerDeath(server);
+        getCurrent().onRunnerDeath(server, damageSource);
     }
 
     public static void clearInventories(MinecraftServer server) {

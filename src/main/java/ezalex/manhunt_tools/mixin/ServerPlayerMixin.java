@@ -3,6 +3,7 @@ package ezalex.manhunt_tools.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import ezalex.manhunt_tools.Compass;
+import ezalex.manhunt_tools.ConfigManager;
 import ezalex.manhunt_tools.TeamManager;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,12 +49,10 @@ public class ServerPlayerMixin {
             )
     )
     private Object manhunt$keepInventoryOnRespawn(GameRules gameRules, GameRule<?> rule, Operation<Object> original) {
-
         if (rule == GameRules.KEEP_INVENTORY) {
             ServerPlayer self = (ServerPlayer) (Object) this;
-            return TeamManager.isHunter(self);
+            return ConfigManager.resolveKeepInventory(self.getUUID(), (Boolean) original.call(gameRules, rule));
         }
-
         return original.call(gameRules, rule);
     }
 }
