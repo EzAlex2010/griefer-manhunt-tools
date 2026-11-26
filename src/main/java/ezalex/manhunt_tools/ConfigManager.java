@@ -94,11 +94,18 @@ public class ConfigManager {
     }
 
     public static boolean getKeepInventoryOverride(UUID uuid) {
-        return config.keepInventoryOverrides.getOrDefault(uuid.toString(), false);
+        return config.keepInventoryOverrides.getOrDefault(
+                uuid.toString(),
+                config.keepInventory
+        );
     }
 
     public static void setKeepInventoryOverride(UUID uuid, boolean value) {
-        config.keepInventoryOverrides.put(uuid.toString(), value);
+        if (value == config.keepInventory) {
+            config.keepInventoryOverrides.remove(uuid.toString());
+        } else {
+            config.keepInventoryOverrides.put(uuid.toString(), value);
+        }
         save();
     }
 
@@ -106,12 +113,5 @@ public class ConfigManager {
         boolean newValue = !getKeepInventoryOverride(uuid);
         setKeepInventoryOverride(uuid, newValue);
         return newValue;
-    }
-
-    public static boolean resolveKeepInventory(UUID uuid, boolean globalValue) {
-        if (globalValue) {
-            return true;
-        }
-        return getKeepInventoryOverride(uuid);
     }
 }

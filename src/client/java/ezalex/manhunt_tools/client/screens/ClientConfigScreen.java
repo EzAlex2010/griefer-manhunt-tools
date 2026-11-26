@@ -114,6 +114,7 @@ public class ClientConfigScreen extends Screen {
 
     @Override
     public void onClose() {
+        save();
         Minecraft.getInstance().setScreenAndShow(parent);
     }
 

@@ -21,7 +21,21 @@ public class PlayerMixin {
     private Object manhunt$keepInventoryOnDeath(GameRules gameRules, GameRule<?> rule, Operation<Object> original) {
         if (rule == GameRules.KEEP_INVENTORY) {
             Player self = (Player) (Object) this;
-            return ConfigManager.resolveKeepInventory(self.getUUID(), (Boolean) original.call(gameRules, rule));
+            return ConfigManager.getKeepInventoryOverride(self.getUUID());
+        }
+        return original.call(gameRules, rule);
+    }
+    @WrapOperation(
+            method = "getBaseExperienceReward",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"
+            )
+    )
+    private Object manhunt$keepInventoryXp(GameRules gameRules, GameRule<?> rule, Operation<Object> original) {
+        if (rule == GameRules.KEEP_INVENTORY) {
+            Player self = (Player) (Object) this;
+            return ConfigManager.getKeepInventoryOverride(self.getUUID());
         }
         return original.call(gameRules, rule);
     }

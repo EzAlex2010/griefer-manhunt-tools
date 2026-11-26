@@ -15,6 +15,11 @@ public class ConfigCheckbox extends AbstractWidget {
         this.toggled = toggled;
     }
 
+    public ConfigCheckbox(int x, int y, int width, int height, boolean toggled, Component label) {
+        super(x, y, width, height, label);
+        this.toggled = toggled;
+    }
+
     private boolean toggled;
 
     @Override
@@ -22,6 +27,10 @@ public class ConfigCheckbox extends AbstractWidget {
         if (event.y() > 35) {
             toggle();
         }
+    }
+
+    public void setToggled(boolean toggled) {
+        this.toggled = toggled;
     }
 
     @Override

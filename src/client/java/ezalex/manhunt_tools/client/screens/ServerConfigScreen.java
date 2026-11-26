@@ -37,7 +37,7 @@ public class ServerConfigScreen extends Screen {
     private ConfigRow TimeRow;
     private EditBox TimeBox;
     private ConfigRow keepInventoryRow;
-    private ConfigCheckbox keepInventoryButton;
+    private ConfigButton keepInventoryButton;
     private ConfigRow worldBorderSizeRow;
     private EditBox worldBorderSizeBox;
     private ConfigRow locatorBarRow;
@@ -185,12 +185,13 @@ public class ServerConfigScreen extends Screen {
 
         y = y + y_space;
 
-        keepInventoryButton = new ConfigCheckbox(
+        keepInventoryButton = new ConfigButton(
                 this.width / 2 + 50,
                 0,
                 80,
                 20,
-                config.keepInventory
+                Component.literal("Open Settings"),
+                this::openKeepInventorySettings
         );
 
         keepInventoryRow = new ConfigRow(
@@ -327,6 +328,7 @@ public class ServerConfigScreen extends Screen {
 
     @Override
     public void onClose() {
+        save();
         Minecraft.getInstance().setScreenAndShow(parent);
     }
 
@@ -358,7 +360,6 @@ public class ServerConfigScreen extends Screen {
         config.giveHuntersCompass = giveHuntersCompassButton.isToggled();
         config.hunterFriendlyFire = hunterFriendlyFireButton.isToggled();
         config.timerLength = time;
-        config.keepInventory = keepInventoryButton.isToggled();
         config.worldBoarderSize = worldBorderSize;
         config.allowHuntersLocatorBar = locatorBarButton.isToggled();
 
@@ -378,5 +379,12 @@ public class ServerConfigScreen extends Screen {
 
     public int getScollUpperViewportBound() {
         return 35;
+    }
+
+    private void openKeepInventorySettings() {
+        save();
+        Minecraft.getInstance().setScreenAndShow(
+                new KeepInventoryScreen(this)
+        );
     }
 }
