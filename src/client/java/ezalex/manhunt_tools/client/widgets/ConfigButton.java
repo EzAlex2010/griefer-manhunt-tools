@@ -24,7 +24,7 @@ public class ConfigButton extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int backgroundColor = isHovered() ? UIStyle.PANEL_HOVER : UIStyle.PANEL;
 
         graphics.fill(

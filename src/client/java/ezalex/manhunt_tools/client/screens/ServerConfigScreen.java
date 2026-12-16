@@ -287,7 +287,7 @@ public class ServerConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         selectChallengeRow.setY(40 - scrollOffset);
         compassIntervalRow.setY(70 - scrollOffset);
         showTeamColorsRow.setY(100 - scrollOffset);
@@ -299,19 +299,19 @@ public class ServerConfigScreen extends Screen {
         locatorBarRow.setY(280 - scrollOffset);
 
         graphics.enableScissor(0, 35, this.width, this.height - 35);
-        selectChallengeRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        compassIntervalRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        showTeamColorsRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        giveHuntersCompassRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        hunterFriendlyFireRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        TimeRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        keepInventoryRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        worldBorderSizeRow.extractRenderState(graphics, mouseX, mouseY, delta);
-        locatorBarRow.extractRenderState(graphics, mouseX, mouseY, delta);
+        selectChallengeRow.extractRenderState(graphics);
+        compassIntervalRow.extractRenderState(graphics);
+        showTeamColorsRow.extractRenderState(graphics);
+        giveHuntersCompassRow.extractRenderState(graphics);
+        hunterFriendlyFireRow.extractRenderState(graphics);
+        TimeRow.extractRenderState(graphics);
+        keepInventoryRow.extractRenderState(graphics);
+        worldBorderSizeRow.extractRenderState(graphics);
+        locatorBarRow.extractRenderState(graphics);
         graphics.disableScissor();
 
-        closeButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        saveButton.extractRenderState(graphics, mouseX, mouseY, delta);
+        closeButton.extractRenderState(graphics);
+        saveButton.extractRenderState(graphics);
 
         String title = "Config";
         int titleWidth = this.font.width(title);

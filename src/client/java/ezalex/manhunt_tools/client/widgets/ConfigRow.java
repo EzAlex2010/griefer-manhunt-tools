@@ -23,7 +23,7 @@ public class ConfigRow extends AbstractContainerWidget {
         this.fillbg = fillbg;
     }
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         // Row background
         if (fillbg) {
             graphics.fill(
@@ -47,12 +47,7 @@ public class ConfigRow extends AbstractContainerWidget {
         widget.setY(getY() + 5);
 
         // Child widget
-        widget.extractRenderState(
-                graphics,
-                mouseX,
-                mouseY,
-                a
-        );
+        widget.extractRenderState(graphics);
     }
 
     @Override
