@@ -13,10 +13,12 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +34,7 @@ public class ManhuntCommands {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(
                     Commands.literal("manhunt")
-                            .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                            .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
                             .then(Commands.literal("reset").executes(ManhuntCommands::reset_command))
                             .then(Commands.literal("config").executes(ManhuntCommands::config))
                             .then(Commands.literal("remove_runner").executes(ManhuntCommands::clear_runner))
@@ -52,7 +54,7 @@ public class ManhuntCommands {
                                             "Hunter Friendly Fire",
                                             b -> ConfigManager.get().hunterFriendlyFire = b)
                                     )
-                                    .then(Commands.literal("compass_update_interval").then(Commands.argument("ticks", IntegerArgumentType.integer(1)).executes(ManhuntCommands::set_compass_update_interval)))
+                                    .then(Commands.literal("compass_update_interval").then(Commands.argument("ticks", IntegerArgument.integer(1)).executes(ManhuntCommands::set_compass_update_interval)))
                             )
                             .then(Commands.literal("start").executes(ManhuntCommands::start_challenge))
             );
@@ -73,10 +75,10 @@ public class ManhuntCommands {
                     Commands.literal("compass").executes(ManhuntCommands::compass)
             );
             dispatcher.register(
-                    Commands.literal("timer_control").then(Commands.argument("ticks", IntegerArgumentType.integer(1)).executes(ManhuntCommands::set_time))
+                    Commands.literal("timer_control").then(Commands.argument("ticks", IntegerArgument.integer(1)).executes(ManhuntCommands::set_time))
             );
             dispatcher.register(
-                    Commands.literal("center").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)).executes(ManhuntCommands::center_worldborder)
+                    Commands.literal("center").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN))).executes(ManhuntCommands::center_worldborder)
             );
         });
     }
@@ -188,15 +190,17 @@ public class ManhuntCommands {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> boolSetting(String command, String displayName, Consumer<Boolean> setter) {
-        return Commands.literal(command)
-                .then(Commands.argument("bool", BoolArgumentType.bool())
-                        .executes(ctx -> {
-                            boolean value = BoolArgumentType.getBool(ctx, "bool");
-                            setter.accept(value);
-                            ConfigManager.save();
-                            GrieferManhuntTools.LOGGER.info(displayName + " = " + value);
-                            return 1;
-                        }));
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal(command);
+        for (boolean value : new boolean[]{true, false}) {
+            node.then(Commands.literal(String.valueOf(value))
+                    .executes(ctx -> {
+                        setter.accept(value);
+                        ConfigManager.save();
+                        GrieferManhuntTools.LOGGER.info(displayName + " = " + value);
+                        return 1;
+                    }));
+        }
+        return node;
     }
 
     public static int set_compass_update_interval(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
