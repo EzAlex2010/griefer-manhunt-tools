@@ -18,9 +18,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-public class GrieferManhuntTools implements ModInitializer {
+public class DonorManhuntTools implements ModInitializer {
 
-	public static final String MOD_ID = "griefer-manhunt-tools";
+	public static final String MOD_ID = "donor-manhunt-tools";
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
@@ -115,7 +115,7 @@ public class GrieferManhuntTools implements ModInitializer {
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
 			if (entity instanceof ServerPlayer player) {
-				GrieferManhuntTools.LOGGER.info("Player died: {} isRunner={} challengeRunning={}", player.getScoreboardName(), TeamManager.isRunner(player), Manager.challengeRunning);
+				DonorManhuntTools.LOGGER.info("Player died: {} isRunner={} challengeRunning={}", player.getScoreboardName(), TeamManager.isRunner(player), Manager.challengeRunning);
 				if (TeamManager.isRunner(player)) {
 					MinecraftServer server = player.level().getServer();
 					if (Manager.challengeRunning) {

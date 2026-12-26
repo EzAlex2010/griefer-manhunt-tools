@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 public class GameDisplay {
 
     public static void runnerWin(MinecraftServer server) {
-        GrieferManhuntTools.LOGGER.info("Runner Win");
+        DonorManhuntTools.LOGGER.info("Runner Win");
         Manager.challengeRunning = false;
 
         ServerPlayer runner = TeamManager.getRunner(server);
@@ -32,7 +32,7 @@ public class GameDisplay {
     }
 
     public static void hunterWin(MinecraftServer server) {
-        GrieferManhuntTools.LOGGER.info("Hunter Win");
+        DonorManhuntTools.LOGGER.info("Hunter Win");
         Manager.challengeRunning = false;
 
         String hunterNames = server.getPlayerList().getPlayers().stream().filter(TeamManager::isHunter).map(player -> player.getName().getString()).collect(Collectors.joining(", "));
@@ -49,7 +49,7 @@ public class GameDisplay {
     }
 
     public static void playerWin(MinecraftServer server) {
-        GrieferManhuntTools.LOGGER.info("Player Win");
+        DonorManhuntTools.LOGGER.info("Player Win");
         Manager.challengeRunning = false;
 
         ServerPlayer runner = TeamManager.getRunner(server);

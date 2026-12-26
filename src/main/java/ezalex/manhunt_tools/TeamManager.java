@@ -23,8 +23,8 @@ import static ezalex.manhunt_tools.Manager.server;
 
 public class TeamManager {
     public static boolean validRunnerFound = false;
-    private static final Path RUNNER_PATH = Path.of("config", "griefer-manhunt-tools-team-runners.json");
-    private static final Path HUNTER_PATH = Path.of("config", "griefer-manhunt-tools-team-hunters.json");
+    private static final Path RUNNER_PATH = Path.of("config", "donor-manhunt-tools-team-runners.json");
+    private static final Path HUNTER_PATH = Path.of("config", "donor-manhunt-tools-team-hunters.json");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Type UUID_SET_TYPE = new TypeToken<Set<UUID>>() {}.getType();
 
@@ -41,7 +41,7 @@ public class TeamManager {
             }
         }
         if (validRunnerFound) {
-            GrieferManhuntTools.LOGGER.error("No player is on the runner team!"); // Only Print on first fail
+            DonorManhuntTools.LOGGER.error("No player is on the runner team!"); // Only Print on first fail
         }
         validRunnerFound = false;
         return null;
@@ -59,7 +59,7 @@ public class TeamManager {
                 }
             }
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to load team runner", e);
+            DonorManhuntTools.LOGGER.error("Failed to load team runner", e);
         }
         try {
             Files.createDirectories(HUNTER_PATH.getParent());
@@ -72,9 +72,9 @@ public class TeamManager {
                 }
             }
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to load team hunter", e);
+            DonorManhuntTools.LOGGER.error("Failed to load team hunter", e);
         }
-        GrieferManhuntTools.LOGGER.info("Loaded teams successfully!");
+        DonorManhuntTools.LOGGER.info("Loaded teams successfully!");
         updateTeamConfigs();
     }
 
@@ -87,7 +87,7 @@ public class TeamManager {
             }
 
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to save runner team", e);
+            DonorManhuntTools.LOGGER.error("Failed to save runner team", e);
         }
 
         try {
@@ -98,7 +98,7 @@ public class TeamManager {
             }
 
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to save hunter team", e);
+            DonorManhuntTools.LOGGER.error("Failed to save hunter team", e);
         }
     }
 
@@ -106,11 +106,11 @@ public class TeamManager {
         if (scoreboard.getPlayerTeam("hunter") == null) {
             PlayerTeam hunter = scoreboard.addPlayerTeam("hunter");
             hunter.setSeeFriendlyInvisibles(true);
-            GrieferManhuntTools.LOGGER.info("Created hunter team.");
+            DonorManhuntTools.LOGGER.info("Created hunter team.");
         }
         if (scoreboard.getPlayerTeam("runner") == null) {
             PlayerTeam runner = scoreboard.addPlayerTeam("runner");
-            GrieferManhuntTools.LOGGER.info("Created runner team.");
+            DonorManhuntTools.LOGGER.info("Created runner team.");
         }
     }
 
@@ -142,15 +142,15 @@ public class TeamManager {
         PlayerTeam hunterTeam = scoreboard.getPlayerTeam("hunter");
         UUID uuid = player.getUUID();
         if (runnerTeam == null || hunterTeam == null) {
-            GrieferManhuntTools.LOGGER.error("Failed to load teams!");
+            DonorManhuntTools.LOGGER.error("Failed to load teams!");
             return;
         }
         if (runners.contains(uuid)) {
             scoreboard.addPlayerToTeam(player.getScoreboardName(), runnerTeam);
-            GrieferManhuntTools.LOGGER.info("Added Player to runner team.");
+            DonorManhuntTools.LOGGER.info("Added Player to runner team.");
         } else if (hunters.contains(uuid)) {
             scoreboard.addPlayerToTeam(player.getScoreboardName(), hunterTeam);
-            GrieferManhuntTools.LOGGER.info("Added Player to hunter team.");
+            DonorManhuntTools.LOGGER.info("Added Player to hunter team.");
         }
     }
 

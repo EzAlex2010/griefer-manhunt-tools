@@ -1,6 +1,6 @@
 package ezalex.manhunt_tools.client;
 
-import ezalex.manhunt_tools.GrieferManhuntTools;
+import ezalex.manhunt_tools.DonorManhuntTools;
 import ezalex.manhunt_tools.client.screens.ChallengeScreen;
 import ezalex.manhunt_tools.client.screens.ConfigScreen;
 import ezalex.manhunt_tools.client.screens.ServerConfigScreen;
@@ -14,7 +14,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import com.mojang.blaze3d.platform.TextInputManager;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
@@ -24,8 +23,8 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class GrieferManhuntToolsClient implements ClientModInitializer{
-	public static final String MOD_ID = "griefer-manhunt-tools";
+public class DonorManhuntToolsClient implements ClientModInitializer{
+	public static final String MOD_ID = "donor-manhunt-tools";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID+":CLIENT");
 	@Override
 	public void onInitializeClient() {
@@ -92,14 +91,14 @@ public class GrieferManhuntToolsClient implements ClientModInitializer{
 
 	KeyMapping.Category CATEGORY = KeyMapping.Category.register(
 			Identifier.fromNamespaceAndPath(
-					GrieferManhuntTools.MOD_ID,
+					DonorManhuntTools.MOD_ID,
 					"general"
 			)
 	);
 
 	KeyMapping openConfigScreen = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping(
-					"key.griefer-manhunt-tools.open_config_screen",
+					"key.donor-manhunt-tools.open_config_screen",
 					InputConstants.Type.KEYBOARD,
 					InputConstants.KEY_HOME,
 					this.CATEGORY
@@ -108,7 +107,7 @@ public class GrieferManhuntToolsClient implements ClientModInitializer{
 
 	KeyMapping toggleTimerDisplay = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping(
-					"key.griefer-manhunt-tools.toggle_timer",
+					"key.donor-manhunt-tools.toggle_timer",
 					InputConstants.Type.KEYBOARD,
 					InputConstants.KEY_INSERT,
 					this.CATEGORY

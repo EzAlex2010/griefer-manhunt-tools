@@ -27,7 +27,7 @@ public class ServerPlayerMixin {
         if (stack.isEmpty()) return false;
         if (Compass.isTrackingCompass(stack)) return true;
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data != null && data.copyTag().getBooleanOr("from_griefer_manhunt_tools", false);
+        return data != null && data.copyTag().getBooleanOr("from_donor_manhunt_tools", false);
     }
 
     @Inject(

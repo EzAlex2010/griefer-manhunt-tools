@@ -12,7 +12,7 @@ public class ConfigScreen extends Screen {
     private final Screen parent;
 
     public ConfigScreen(Screen parent) {
-        super(Component.literal("Griefer Manhunt Tools"));
+        super(Component.literal("Donor Manhunt Tools"));
         this.parent = parent;
     }
 

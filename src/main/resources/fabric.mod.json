@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "griefer-manhunt-tools",
+	"id": "donor-manhunt-tools",
 	"version": "${version}",
-	"name": "Griefer Manhunt Tools",
-	"description": "A mod to make setting up Manhunts as Easy as possible! \n Based of Griefer and Mike videos",
+	"name": "Donor Manhunt Tools",
+	"description": "A mod to make setting up Manhunts as Easy as possible! \n Based of Donor and Mike videos",
 	"authors": [
 		"EZAlex2010"
 	],
@@ -12,21 +12,21 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/griefer-manhunt-tools/icon.png",
+	"icon": "assets/donor-manhunt-tools/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"ezalex.manhunt_tools.GrieferManhuntTools"
+			"ezalex.manhunt_tools.DonorManhuntTools"
 		],
 		"client": [
-			"ezalex.manhunt_tools.client.GrieferManhuntToolsClient"
+			"ezalex.manhunt_tools.client.DonorManhuntToolsClient"
 		],
-		"modmenu": [ "ezalex.manhunt_tools.client.GrieferManhuntToolsModMenu" ]
+		"modmenu": [ "ezalex.manhunt_tools.client.DonorManhuntToolsModMenu" ]
 	},
 	"mixins": [
-		"griefer-manhunt-tools.mixins.json",
+		"donor-manhunt-tools.mixins.json",
 		{
-			"config": "griefer-manhunt-tools.client.mixins.json",
+			"config": "donor-manhunt-tools.client.mixins.json",
 			"environment": "client"
 		}
 	],

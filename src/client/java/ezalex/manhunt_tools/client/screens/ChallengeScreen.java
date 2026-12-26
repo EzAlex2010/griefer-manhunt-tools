@@ -3,8 +3,8 @@ package ezalex.manhunt_tools.client.screens;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import ezalex.manhunt_tools.GrieferManhuntTools;
-import ezalex.manhunt_tools.client.GrieferManhuntToolsClient;
+import ezalex.manhunt_tools.DonorManhuntTools;
+import ezalex.manhunt_tools.client.DonorManhuntToolsClient;
 import ezalex.manhunt_tools.client.ServerConfigCopy;
 import ezalex.manhunt_tools.client.widgets.ConfigButton;
 import net.minecraft.ChatFormatting;
@@ -32,7 +32,7 @@ public class ChallengeScreen extends Screen {
         int y = 40;
         int y_space = 25;
         int y_test = (this.height - 50) / 6;
-        GrieferManhuntToolsClient.LOGGER.info("y_test: " + y_test);
+        DonorManhuntToolsClient.LOGGER.info("y_test: " + y_test);
         if (y_test > 25) {
             y_space = y_test;
         }
@@ -164,7 +164,7 @@ public class ChallengeScreen extends Screen {
 
     public void selectChallenge() {
         ServerConfigCopy.get().challenge = selected_challenge;
-        GrieferManhuntToolsClient.LOGGER.info("Challenge changed to: " + ServerConfigCopy.get().challenge);
+        DonorManhuntToolsClient.LOGGER.info("Challenge changed to: " + ServerConfigCopy.get().challenge);
     }
 
     @Override
@@ -228,7 +228,7 @@ public class ChallengeScreen extends Screen {
 
     private Component loadDescription(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(
-                "griefer-manhunt-tools",
+                "donor-manhunt-tools",
                 "challenges/" + name + ".json"
         );
 

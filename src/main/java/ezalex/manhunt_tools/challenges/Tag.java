@@ -46,7 +46,7 @@ public class Tag implements Challenge {
         if (newRunner != null) {
             makeRunner(server, newRunner);
         } else {
-            GrieferManhuntTools.LOGGER.warn("Could not find any player to become the new runner.");
+            DonorManhuntTools.LOGGER.warn("Could not find any player to become the new runner.");
         }
     }
 
@@ -55,7 +55,7 @@ public class Tag implements Challenge {
         PlayerTeam runnerTeam = scoreboard.getPlayerTeam("runner");
         PlayerTeam hunterTeam = scoreboard.getPlayerTeam("hunter");
         if (runnerTeam == null || hunterTeam == null) {
-            GrieferManhuntTools.LOGGER.error("Runner/Hunter teams missing, cannot swap runner!");
+            DonorManhuntTools.LOGGER.error("Runner/Hunter teams missing, cannot swap runner!");
             return;
         }
 
@@ -70,7 +70,7 @@ public class Tag implements Challenge {
         scoreboard.addPlayerToTeam(newRunner.getScoreboardName(), runnerTeam);
         addRunner(newRunner.getUUID());
 
-        GrieferManhuntTools.LOGGER.info("{} is now the runner.", newRunner.getScoreboardName());
+        DonorManhuntTools.LOGGER.info("{} is now the runner.", newRunner.getScoreboardName());
         server.getPlayerList().broadcastSystemMessage(
                 Component.literal(newRunner.getScoreboardName() + " is now the runner!"),
                 false

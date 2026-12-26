@@ -1,4 +1,4 @@
-# Griefer Manhunt Tools
+# Donor Manhunt Tools
 
 _**This is the official manhunt mod used by Donor65 in their manhunt videos.**_
 

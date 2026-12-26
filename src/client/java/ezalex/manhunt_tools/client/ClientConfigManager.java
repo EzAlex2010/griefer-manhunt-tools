@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 
 public class ClientConfigManager {
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("griefer-manhunt-tools-client.json");
+    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("donor-manhunt-tools-client.json");
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -25,7 +25,7 @@ public class ClientConfigManager {
                     GSON.toJson(config)
             );
         } catch (IOException e) {
-            GrieferManhuntToolsClient.LOGGER.error("Couldn't save griefer-manhunt-tools-client.json", e);
+            DonorManhuntToolsClient.LOGGER.error("Couldn't save donor-manhunt-tools-client.json", e);
         }
     }
 
@@ -42,7 +42,7 @@ public class ClientConfigManager {
                 config = new ClientConfig();
             }
         } catch (IOException e) {
-            GrieferManhuntToolsClient.LOGGER.error("Couldn't load griefer-manhunt-tools-client.json", e);
+            DonorManhuntToolsClient.LOGGER.error("Couldn't load donor-manhunt-tools-client.json", e);
 
             config = new ClientConfig();
         }

@@ -1,6 +1,6 @@
 package ezalex.manhunt_tools.networking;
 
-import ezalex.manhunt_tools.GrieferManhuntTools;
+import ezalex.manhunt_tools.DonorManhuntTools;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -11,7 +11,7 @@ public record RequestConfigPayload() implements CustomPacketPayload {
 
     public static final Type<RequestConfigPayload> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(
-                    GrieferManhuntTools.MOD_ID,
+                    DonorManhuntTools.MOD_ID,
                     "request_config"
             ));
 

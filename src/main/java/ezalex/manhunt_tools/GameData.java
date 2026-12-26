@@ -10,7 +10,7 @@ public class GameData {
     public static void save(MinecraftServer server) {
         if (Manager.challengeRunning) {
             Timer timer = Manager.getTimer();
-            GrieferManhuntTools.LOGGER.info(
+            DonorManhuntTools.LOGGER.info(
                     "SAVE: saving challengeRunning={}, challenge={}, mode={}, ticks={}, initialTicks={}",
                     Manager.challengeRunning,
                     Manager.challenge,
@@ -23,10 +23,10 @@ public class GameData {
             try {
                 Files.writeString(file, data);
             } catch (IOException e) {
-                GrieferManhuntTools.LOGGER.error("Failed to save challenge data", e);
+                DonorManhuntTools.LOGGER.error("Failed to save challenge data", e);
             }
         } else {
-            GrieferManhuntTools.LOGGER.info("Not saving challenge data, no data to save");
+            DonorManhuntTools.LOGGER.info("Not saving challenge data, no data to save");
         }
 
     }
@@ -44,7 +44,7 @@ public class GameData {
             try {
                 data = Files.readString(file);
             } catch (IOException e) {
-                GrieferManhuntTools.LOGGER.error("Failed to load challenge data", e);
+                DonorManhuntTools.LOGGER.error("Failed to load challenge data", e);
                 return;
             }
             String[] parts = data.split("\\|");

@@ -103,10 +103,10 @@ public class ManhuntCommands {
         try {
             Files.writeString(flag, "reset");
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to create reset flag", e);
+            DonorManhuntTools.LOGGER.error("Failed to create reset flag", e);
             return 0;
         }
-        GrieferManhuntTools.LOGGER.info("Generating new world");
+        DonorManhuntTools.LOGGER.info("Generating new world");
         context.getSource().getServer().halt(false);
         return 1;
     }
@@ -211,7 +211,7 @@ public class ManhuntCommands {
                     .executes(ctx -> {
                         setter.accept(value);
                         ConfigManager.save();
-                        GrieferManhuntTools.LOGGER.info(displayName + " = " + value);
+                        DonorManhuntTools.LOGGER.info(displayName + " = " + value);
                         return 1;
                     }));
         }
@@ -221,7 +221,7 @@ public class ManhuntCommands {
     public static int set_compass_update_interval(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         int ticks = IntegerArgumentType.getInteger(context, "ticks");
         ConfigManager.get().compassUpdateInterval = ticks;
-        GrieferManhuntTools.LOGGER.info("Set Compass update interval to " + ticks);
+        DonorManhuntTools.LOGGER.info("Set Compass update interval to " + ticks);
         Manager.UPDATE_INTERVAL = ticks;
         Manager.compassUpdateTicks = 0;
         ConfigManager.save();

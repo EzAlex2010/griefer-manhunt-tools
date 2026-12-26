@@ -1,6 +1,6 @@
 package ezalex.manhunt_tools.networking;
 
-import ezalex.manhunt_tools.GrieferManhuntTools;
+import ezalex.manhunt_tools.DonorManhuntTools;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -14,7 +14,7 @@ public record TimerDisplayPayload(
 
     public static final Type<TimerDisplayPayload> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(
-                    GrieferManhuntTools.MOD_ID,
+                    DonorManhuntTools.MOD_ID,
                     "timer_display"
             ));
 

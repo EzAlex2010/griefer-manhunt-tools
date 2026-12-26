@@ -16,7 +16,7 @@ import java.util.UUID;
 import static ezalex.manhunt_tools.Manager.server;
 
 public class ConfigManager {
-    private static final Path CONFIG_PATH = Path.of("config", "griefer-manhunt-tools.json");
+    private static final Path CONFIG_PATH = Path.of("config", "donor-manhunt-tools.json");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Config config = new Config();
 
@@ -42,7 +42,7 @@ public class ConfigManager {
             }
 
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to load config", e);
+            DonorManhuntTools.LOGGER.error("Failed to load config", e);
             config = new Config();
         }
     }
@@ -56,7 +56,7 @@ public class ConfigManager {
             }
 
         } catch (Exception e) {
-            GrieferManhuntTools.LOGGER.error("Failed to save config", e);
+            DonorManhuntTools.LOGGER.error("Failed to save config", e);
         }
     }
 

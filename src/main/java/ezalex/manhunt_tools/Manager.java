@@ -41,7 +41,7 @@ public class Manager {
         }
 
         if (current == null) {
-            GrieferManhuntTools.LOGGER.warn("Unknown challenge, defaulting to classic");
+            DonorManhuntTools.LOGGER.warn("Unknown challenge, defaulting to classic");
             return CHALLENGES.get("classic");
         }
 
@@ -65,7 +65,7 @@ public class Manager {
     }
 
     public static void stopServer(MinecraftServer server) {
-        GrieferManhuntTools.LOGGER.info("SERVER_STOPPING: resetting Manager");
+        DonorManhuntTools.LOGGER.info("SERVER_STOPPING: resetting Manager");
         challengeRunning = false;
         challenge = "";
         timer = new Timer();
@@ -73,7 +73,7 @@ public class Manager {
     }
 
     public static void start(MinecraftServer server) {
-        GrieferManhuntTools.LOGGER.info("Starting Game");
+        DonorManhuntTools.LOGGER.info("Starting Game");
         ConfigManager.setRules();
         Manager.challenge = ConfigManager.get().challenge;
         Manager.challengeRunning = true;
@@ -90,7 +90,7 @@ public class Manager {
         if (lastConfigChallenge == null) {
             lastConfigChallenge = challengeRunning ? challenge : configuredChallenge;
         } else if (!Manager.challengeRunning && !Objects.equals(configuredChallenge, lastConfigChallenge)) {
-            GrieferManhuntTools.LOGGER.info(
+            DonorManhuntTools.LOGGER.info(
                     "Challenge changed from {} to {}. Resetting inventories.",
                     lastConfigChallenge,
                     configuredChallenge
@@ -148,7 +148,7 @@ public class Manager {
     }
 
     public static void runnerDeath(MinecraftServer server, DamageSource damageSource) {
-        GrieferManhuntTools.LOGGER.info("Runner Died");
+        DonorManhuntTools.LOGGER.info("Runner Died");
         getCurrent().onRunnerDeath(server, damageSource);
     }
 

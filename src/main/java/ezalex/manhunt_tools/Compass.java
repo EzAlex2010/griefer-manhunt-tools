@@ -42,7 +42,7 @@ public class Compass {
         );
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("player_tracker", true);
-        tag.putBoolean("from_griefer_manhunt_tools", true);
+        tag.putBoolean("from_donor_manhunt_tools", true);
 
         ItemStack compass = new ItemStack(Items.COMPASS);
         compass.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(location),false));

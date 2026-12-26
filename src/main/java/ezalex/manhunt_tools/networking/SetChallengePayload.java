@@ -1,6 +1,6 @@
 package ezalex.manhunt_tools.networking;
 
-import ezalex.manhunt_tools.GrieferManhuntTools;
+import ezalex.manhunt_tools.DonorManhuntTools;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -12,7 +12,7 @@ public record SetChallengePayload(String challenge) implements CustomPacketPaylo
 
     public static final CustomPacketPayload.Type<SetChallengePayload> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(
-                    GrieferManhuntTools.MOD_ID,
+                    DonorManhuntTools.MOD_ID,
                     "set_challenge"
             ));
 

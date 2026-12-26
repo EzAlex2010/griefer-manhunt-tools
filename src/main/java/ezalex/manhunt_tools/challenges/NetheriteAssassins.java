@@ -48,7 +48,7 @@ public class NetheriteAssassins implements Challenge {
 
         // Tracking Data
         CompoundTag tag = new CompoundTag();
-        tag.putBoolean("from_griefer_manhunt_tools", true);
+        tag.putBoolean("from_donor_manhunt_tools", true);
         // Unbreakable
         stack.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         // Curse of Binding & Vanishing
@@ -72,7 +72,7 @@ public class NetheriteAssassins implements Challenge {
 
         // Tracking Data
         CompoundTag tag = new CompoundTag();
-        tag.putBoolean("from_griefer_manhunt_tools", true);
+        tag.putBoolean("from_donor_manhunt_tools", true);
         // Unbreakable
         stack.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         // Curse Of Vanishing
