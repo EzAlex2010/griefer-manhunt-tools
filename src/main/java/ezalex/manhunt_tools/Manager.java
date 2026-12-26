@@ -21,7 +21,7 @@ public class Manager {
     public static String challenge = "";
     public static MinecraftServer server;
     private static Timer timer = new Timer();
-    private static String lastConfigChallenge = "";
+    private static String lastConfigChallenge = null;
 
     private static final Map<String, Challenge> CHALLENGES = Map.of(
             "classic", new Classic(),
@@ -87,7 +87,9 @@ public class Manager {
 
     public static void tick(MinecraftServer server) {
         String configuredChallenge = ConfigManager.get().challenge;
-        if (!Manager.challengeRunning && !Objects.equals(configuredChallenge, lastConfigChallenge)) {
+        if (lastConfigChallenge == null) {
+            lastConfigChallenge = challengeRunning ? challenge : configuredChallenge;
+        } else if (!Manager.challengeRunning && !Objects.equals(configuredChallenge, lastConfigChallenge)) {
             GrieferManhuntTools.LOGGER.info(
                     "Challenge changed from {} to {}. Resetting inventories.",
                     lastConfigChallenge,

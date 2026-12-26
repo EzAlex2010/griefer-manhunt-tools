@@ -26,6 +26,8 @@ import net.minecraft.world.scores.PlayerTeam;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collection;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -79,6 +81,19 @@ public class ManhuntCommands {
             );
             dispatcher.register(
                     Commands.literal("center").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN))).executes(ManhuntCommands::center_worldborder)
+            );
+            dispatcher.register(
+                    Commands.literal("health")
+                            .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
+                            .then(Commands.argument("health", IntegerArgument.integer(1))
+                                    .executes(ctx -> set_health(ctx, false, false))
+                                    .then(Commands.argument("hunger", IntegerArgument.integer(0, 20))
+                                            .executes(ctx -> set_health(ctx, false, true))))
+                            .then(Commands.argument("targets", EntityArgument.players())
+                                    .then(Commands.argument("health", IntegerArgument.integer(1))
+                                            .executes(ctx -> set_health(ctx, true, false))
+                                            .then(Commands.argument("hunger", IntegerArgument.integer(0, 20))
+                                                    .executes(ctx -> set_health(ctx, true, true)))))
             );
         });
     }
@@ -225,5 +240,20 @@ public class ManhuntCommands {
         Vec3 pos = context.getSource().getPosition();
         border.setCenter(pos.x, pos.z);
         return 1;
+    }
+
+    public static int set_health(CommandContext<CommandSourceStack> context, boolean hasTargets, boolean hasHunger) throws CommandSyntaxException {
+        Collection<ServerPlayer> targets = hasTargets
+                ? EntityArgument.getPlayers(context, "targets")
+                : List.of(context.getSource().getPlayerOrException());
+        int health = IntegerArgumentType.getInteger(context, "health");
+
+        for (ServerPlayer player : targets) {
+            player.setHealth(health);
+            if (hasHunger) {
+                player.getFoodData().setFoodLevel(IntegerArgumentType.getInteger(context, "hunger"));
+            }
+        }
+        return targets.size();
     }
 }
